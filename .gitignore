@@ -9,6 +9,7 @@ data/
 checkpoints/
 outputs/
 reports/
+reproduce.env
 *.pt
 *.pth
 *.ckpt

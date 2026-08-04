@@ -54,6 +54,43 @@ The official DreamZero source checkout and `DreamZero-AgiBot` checkpoint must be
 provided separately. The scripts expect the upstream `groot` package to be
 importable in the active environment.
 
+## One-command reproduction
+
+Target platform: Linux, Python 3.11, CUDA 12.9, and an NVIDIA GPU with at least
+about 60 GB of usable memory (80 GB recommended). The bootstrap pins official
+DreamZero to commit `ab790c198fbce33503358efbbd4187ce9a89adf3` and downloads
+`GEAR-Dreams/DreamZero-AgiBot`.
+
+```bash
+git clone https://github.com/SONGZAIMIN/Dreamzero.git
+cd Dreamzero
+cp reproduce.env.example reproduce.env
+# Edit the absolute paths in reproduce.env once.
+bash reproduce.sh all reproduce.env
+```
+
+`all` creates the conda environment, installs the pinned upstream and this
+package, installs FlashAttention, downloads the base checkpoint, runs CPU tests,
+builds TRAIN-only manifest/statistics, and starts the corrected 30K run. It
+refuses to overwrite an existing upstream checkout or output directory.
+
+To separate setup and training:
+
+```bash
+bash reproduce.sh setup reproduce.env
+bash reproduce.sh train reproduce.env
+```
+
+After training, generate the 216 final videos with:
+
+```bash
+bash reproduce.sh infer reproduce.env \
+  /absolute/path/to/step_030000.pt
+```
+
+See [`docs/DATA_LAYOUT.md`](docs/DATA_LAYOUT.md) for the required TRAIN/EVAL
+layout. The official submission kit remains a separate, final-only step.
+
 ## Tests
 
 ```bash
