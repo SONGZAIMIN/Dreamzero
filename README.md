@@ -1,5 +1,8 @@
 # DreamZero SO100/INHA adaptation
 
+한국어 전체 설치·학습·resume·추론 설명서는
+[`docs/USER_GUIDE_KO.md`](docs/USER_GUIDE_KO.md)를 참고하세요.
+
 Minimal training and inference code for adapting the official DreamZero AgiBot
 checkpoint to the INHA first-frame + known-action robot video task.
 
